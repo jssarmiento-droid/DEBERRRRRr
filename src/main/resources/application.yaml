@@ -1,0 +1,43 @@
+
+server:
+  port: 8081
+  error:
+    include-message: always
+
+# Configuracion de spring
+spring:
+  application:
+    name: herramientas-matutino
+
+  # Configuracion de migracion
+  flyway:
+    enabled: false
+    baseline-version: 1
+    locations: classpath:db/migration
+    sql-migration-suffixes: .sql
+    baseline-on-migrate: true
+    sql-migration-prefix: V
+    default-schema: public
+
+  # Configuracion de base de datos
+  datasource:
+    url: ${MAIN_DB_URL:jdbc:postgresql://localhost:5432/databhm}
+    username: ${MAIN_DB_USERNAME:postgres}
+    password: ${MAIN_DB_PASSWORD:123456}
+    driver-class-name: org.postgresql.Driver
+
+  # Configuracion de JPA
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+app:
+  client-datasource:
+    url: ${CLIENT_DB_URL:jdbc:postgresql://localhost:5432/clientesdb}
+    username: ${CLIENT_DB_USERNAME:postgres}
+    password: ${CLIENT_DB_PASSWORD:123456}
+    driver-class-name: org.postgresql.Driver

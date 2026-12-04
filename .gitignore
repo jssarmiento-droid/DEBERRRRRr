@@ -1,0 +1,53 @@
+# Compilación y ejecución
+target/
+build/
+out/
+*.class
+*.jar
+*.log
+*.tmp
+*.bak
+hs_err_pid*
+
+# Maven local y archivos generados por el wrapper
+.maven-home/
+.m2/
+.mvn/wrapper/maven-wrapper.jar
+
+# IDEs
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+.apt_generated/
+.sts4-cache/
+.springBeans
+
+# Sistemas operativos
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Configuración local y secretos
+.env
+.env.*
+!.env.example
+application-local.yaml
+application-local.yml
+
+# Logs o salidas de pruebas creadas localmente
+resultado.txt
+*.out
+
+# Herramientas y pruebas locales
+node_modules/
+coverage/
+/.scannerwork/
+
+# Copia local de entrega preparada para otro repositorio
+entrega-repositorio/
